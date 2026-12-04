@@ -1,0 +1,104 @@
+package Utility;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import javax.crypto.Cipher;
+
+import Words.CipherWord;
+import Words.Word;
+
+public class EnglishHelper {
+
+    private static final String wordFile = "src/data/words.csv";
+    private static final int TOP_WORDS = 100000;
+
+    public static List<Word> words;
+
+    public static HashMap<String, List<Word>> patternMap;
+
+    public static void initialize() {
+        System.out.println("Initializing dictionary. . .");
+
+        List<String> rawWords = new ArrayList<>();
+
+        try{
+            ArrayList<String> rawWordsList = new ArrayList<>(Files.readAllLines(Path.of(wordFile))
+            .stream().map(line -> line.split(" ")[0])
+            .collect(Collectors.toList()));
+
+            for (int i = 0; i < TOP_WORDS && i < rawWordsList.size(); i++)
+                rawWords.add(rawWordsList.get(i));
+        } catch (Exception e) {
+            System.out.println("Could not load word file");
+            return;
+        }
+
+        words = new ArrayList<Word>();
+        patternMap = new HashMap<>();
+
+        for (String str : rawWords) {
+            if (str.contains("-"))
+                continue;
+
+            Word word = new Word(str);
+
+            if (!patternMap.containsKey(word.pattern))
+                patternMap.put(word.pattern, new ArrayList<>());
+
+            patternMap.get(word.pattern).add(word);
+
+            words.add(word);
+        }
+
+        System.out.println("Dictionary initialized!");
+    }
+
+    public static List<Word> findAllMatches(CipherWord word) {
+        return findAllMatches(word, new HashMap<>());
+    }
+
+    public static List<Word> findAllMatches(CipherWord word, HashMap<Character, Character> key) {
+        List<Word> matches = new ArrayList<Word>();
+
+        // can be optimized by skipping the known characters check if none are known
+
+        String knownCharactersStr = "";
+        for (char c : word.getSolutionPattern().toCharArray()) {
+            if (c == '\'') {
+                knownCharactersStr += '\'';
+            } else if (!key.containsKey(c)) {
+                knownCharactersStr += " ";
+            } else {
+                knownCharactersStr += key.get(c);
+            }
+        }
+        
+        char[] knownCharacters = knownCharactersStr.toCharArray();
+
+        for (Word wordEntry : patternMap.get(word.pattern)) {
+            
+                boolean good = true;
+
+                char[] characters = wordEntry.text.toCharArray();
+                for (int i = 0; i < characters.length; i++) {
+                    if (knownCharacters[i] == ' ')
+                        continue;
+                    else if (knownCharacters[i] != characters[i]) {
+                        good = false;
+                        break;
+                    }
+                }
+
+                if (good)
+                    matches.add(wordEntry);
+            }
+
+        return matches;
+    }
+
+}
