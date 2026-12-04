@@ -19,8 +19,7 @@ public class App {
 
         EnglishHelper.initialize();
 
-        Solution puzzle = new Solution("JX QKD'O DXXQ WDKOTXV TXVK; JX DXXQ 2 MKKQ UXKUEX JTK JKD'O IHCO.");
-
+        Solution puzzle = new Solution("UWG'Z OWSSA QM QZ UWVEG'Z OWSR WG ZXV MQSEZ ZSA FVNIBEV UVFBTTQGT ZIRVE JIZQVGNV");
         System.out.println(puzzle.solve());
 
     }

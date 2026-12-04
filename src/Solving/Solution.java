@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import javax.crypto.Cipher;
-
 import Utility.EnglishHelper;
 import Utility.PatternHelper;
 import Words.CipherWord;
@@ -87,46 +85,49 @@ public class Solution {
     }
 
     public void retryGuess() {
-        
-        if (guesses.size() == 0) {
-            System.out.println("Failed to guess");
-            solved = true;
-            return;
-        }
-
-        Guess guess = guesses.getLast();
-
-        System.out.println("\nNEW STEP: " + guesses.size() + " guesses in stack" + " | Try #" + guess.tries + " | Words left " + unguessedWords.size());
-
-        System.out.println("Current solution: " + guess.getSolvedText());
-
-        if (!guess.isSolvable()) {
-            System.out.println("Current guess exceeded possible solutions. Trimming...");
-
-            if (!unguessedWords.contains(guess.guessedWord))
-                unguessedWords.add(guess.guessedWord);
-
-            guesses.remove(guess);
-            retryGuess();
-            return;
-        } else {
-            String guessedWord = guess.resolveNextWord();
-
-            System.out.println("Guessed word " + guessedWord);
-
-            if (guess.broken) {
-                System.out.println("Guess broken. Retrying");
-                retryGuess();
+        boolean done;
+        do {
+            done = false;
+            if (guesses.size() == 0) {
+                System.out.println("Failed to guess");
+                solved = true;
                 return;
-            } else
-                unguessedWords.remove(guess.guessedWord);
-        }
+            }
 
-        if (unguessedWords.size() == 0) {
-            System.out.println("Solved! " + guess.getSolvedText());
-            solved = true;
-            return;
-        }
+            Guess guess = guesses.getLast();
+
+            System.out.println("\nNEW STEP: " + guesses.size() + " guesses in stack" + " | Try #" + guess.tries + " | Words left " + unguessedWords.size());
+
+            System.out.println("Current solution: " + guess.getSolvedText());
+
+            if (!guess.isSolvable()) {
+                System.out.println("Current guess exceeded possible solutions. Trimming...");
+
+                if (!unguessedWords.contains(guess.guessedWord))
+                    unguessedWords.add(guess.guessedWord);
+
+                guesses.remove(guess);
+                continue;
+            } else {
+                String guessedWord = guess.resolveNextWord();
+
+                System.out.println("Guessed word " + guessedWord);
+
+                if (guess.broken) {
+                    System.out.println("Guess broken. Retrying");
+                    continue;
+                } else {
+                    unguessedWords.remove(guess.guessedWord);
+                    done = true;
+                }
+            }
+
+            if (unguessedWords.size() == 0) {
+                System.out.println("Solved! " + guess.getSolvedText());
+                solved = true;
+                return;
+            }
+        } while (!done);
     }
 
 }
