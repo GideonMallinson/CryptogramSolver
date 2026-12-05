@@ -65,26 +65,46 @@ public class Solution {
 
     public String solve() {
 
-        do {
-            unguessedWords = new ArrayList<>(words);
+        String status = "";
 
-            solved = 0;
+        EnglishHelper.initialize(30000);
 
-            while (solved == 0) {
-                startSolve();
-                retryGuess();
-            }
+        guesses = new ArrayList<Guess>();
 
-            allowedUnsolved++;
+        unguessedWords = new ArrayList<>(words);
 
-        } while (allowedUnsolved <= MAX_UNSOLVED && solved == -1);
+        solved = 0;
 
-        if (allowedUnsolved > MAX_UNSOLVED + 1 || solved == -1) {
-            return "FAILED";
+        while (solved == 0) {
+            startSolve();
+            retryGuess();
         }
 
-        if (allowedUnsolved > 0)
-            tidySolution(guesses.getLast());
+        if (solved == -1) {
+            guesses = new ArrayList<Guess>();
+
+            EnglishHelper.initialize(99999999);
+            allowedUnsolved = 0;
+            do {
+                unguessedWords = new ArrayList<>(words);
+
+                solved = 0;
+
+                while (solved == 0) {
+                    startSolve();
+                    retryGuess();
+                }
+
+                allowedUnsolved++;
+
+            } while (allowedUnsolved <= MAX_UNSOLVED && solved == -1);
+
+            if (allowedUnsolved > MAX_UNSOLVED + 1 || solved == -1) {
+                return "FAILED";
+            }
+        }
+
+        tidySolution(guesses.getLast());
 
         return guesses.getLast().getSolvedText();
     }
@@ -112,7 +132,7 @@ public class Solution {
             return;
 
         for (char c : unMappedPatternCharacters) {
-            if (c == '\'')
+            if (!Character.isLetter(c))
                 continue;
 
             guess.guessDictionary.put(c, availableLetters.getFirst());

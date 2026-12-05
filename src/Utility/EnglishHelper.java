@@ -21,8 +21,8 @@ public class EnglishHelper {
 
     public static HashMap<String, List<Word>> patternMap;
 
-    public static void initialize() {
-        System.out.println("Initializing dictionary. . .");
+    public static void initialize(int topWords) {
+        //System.out.println("Initializing dictionary. . .");
 
         List<String> rawWords = new ArrayList<>();
 
@@ -31,7 +31,7 @@ public class EnglishHelper {
             .stream().map(line -> line.split(" ")[0])
             .collect(Collectors.toList()));
 
-            for (int i = 0; i < TOP_WORDS && i < rawWordsList.size(); i++)
+            for (int i = 0; i < topWords && i < rawWordsList.size(); i++)
                 rawWords.add(rawWordsList.get(i));
         } catch (Exception e) {
             System.out.println("Could not load word file");
@@ -45,6 +45,17 @@ public class EnglishHelper {
             if (str.contains("-") || str.matches("/\\d+/"))
                 continue;
 
+            if (str.length() == 1 && !(str.charAt(0) == 'A' || str.charAt(0) == 'I'))
+                    continue;
+
+            if (str.matches(".*[A-Z].*[A-Z].*"))
+                continue;
+
+            if (str.matches("[^A-Z]*[A-Z][^A-Z]*") && str.length() == 2)
+                continue;
+
+            str = str.replace('É', 'E');
+
             Word word = new Word(str);
 
             if (!patternMap.containsKey(word.pattern))
@@ -55,7 +66,7 @@ public class EnglishHelper {
             words.add(word);
         }
 
-        System.out.println("Dictionary initialized!");
+        //System.out.println("Dictionary initialized!");5
     }
 
     public static List<Word> findAllMatches(CipherWord word) {

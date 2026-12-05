@@ -71,6 +71,7 @@ public class Test {
                 System.out.println("Got      " + solutions[i]);
             } else if (passed[i] == -1) {
                 System.out.println("Expected " + plaintext.get(i));
+                System.out.println("Got      " + solutions[i]);
             }
             System.out.println();
         }
