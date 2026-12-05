@@ -11,6 +11,10 @@ public class PatternHelper {
         char nextSub = 'A';
 
         for (char c : text.toCharArray()) {
+            if (String.valueOf(c).matches(".*\\d.*")) {
+                pattern += c;
+                continue;
+            }
 
             if (c == '\'') {
                 pattern += '\'';

@@ -19,7 +19,8 @@ public class App {
 
         EnglishHelper.initialize();
 
-        Solution puzzle = new Solution("UWG'Z OWSSA QM QZ UWVEG'Z OWSR WG ZXV MQSEZ ZSA FVNIBEV UVFBTTQGT ZIRVE JIZQVGNV");
+        //Solution puzzle = new Solution("ZH DUHQ'W FHUWDLQ ZKB WKH 1984 QHLJKERXUKRRG FHQWUH LVQ'W RXU IDYRXULWH FRORXU, WKRXJK LW'V TXLWH QLFH.");
+        Solution puzzle = new Solution("HSV WRWM'G IVZORHV GSZG UVIMHVSVI ZMW YRYORLGVXZ DVIV DIRGGVM RM GSV XZGZOLTFV ULI GSV GSVZGIV YVULIV 5:00.");
         System.out.println(puzzle.solve());
 
     }

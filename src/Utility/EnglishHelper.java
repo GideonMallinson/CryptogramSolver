@@ -42,7 +42,7 @@ public class EnglishHelper {
         patternMap = new HashMap<>();
 
         for (String str : rawWords) {
-            if (str.contains("-"))
+            if (str.contains("-") || str.matches("/\\d+/"))
                 continue;
 
             Word word = new Word(str);
@@ -63,6 +63,13 @@ public class EnglishHelper {
     }
 
     public static List<Word> findAllMatches(CipherWord word, HashMap<Character, Character> key) {
+
+        if (word.text.matches(".*\\d.*")) {
+            words = new ArrayList<>();
+            words.add(word);
+            return words;
+        }
+
         List<Word> matches = new ArrayList<Word>();
 
         // can be optimized by skipping the known characters check if none are known
@@ -80,7 +87,9 @@ public class EnglishHelper {
         
         char[] knownCharacters = knownCharactersStr.toCharArray();
 
-        for (Word wordEntry : patternMap.get(word.pattern)) {
+        List<Word> words = patternMap.get(word.pattern);
+
+        for (Word wordEntry : words) {
             
                 boolean good = true;
 

@@ -41,7 +41,8 @@ public class Solution {
         this.words = new ArrayList<CipherWord>();
 
         for (String rawWord : processedText.split("[\\s]")) {
-            words.add(new CipherWord(rawWord, this));
+            CipherWord word = new CipherWord(rawWord, this);
+            words.add(word);
         }
 
         this.patternMap = new HashMap<Character, Character>();
@@ -50,7 +51,7 @@ public class Solution {
         for (int i = 0; i < pattern.length(); i++) {
             char p = pattern.toCharArray()[i];
             char c = processedText.toCharArray()[i];
-            
+
             patternMap.put(p, c);
             textMap.put(c, p);
         }
@@ -111,7 +112,7 @@ public class Solution {
             } else {
                 String guessedWord = guess.resolveNextWord();
 
-                System.out.println("Guessed word " + guessedWord);
+                System.out.println("Guessed word " + guessedWord + " for " + guess.guessedWord.text);
 
                 if (guess.broken) {
                     System.out.println("Guess broken. Retrying");
