@@ -87,6 +87,11 @@ public class EnglishHelper {
             }
         }
         
+        boolean[] used = new boolean[26];
+        for (char c : key.values())
+            if (c >= 'A' && c <= 'Z')
+                used[c - 'A'] = true;
+
         char[] knownCharacters = knownCharactersStr.toCharArray();
 
         words = patternMap.get(word.pattern);
@@ -100,9 +105,12 @@ public class EnglishHelper {
 
                 char[] characters = wordEntry.text.toCharArray();
                 for (int i = 0; i < characters.length; i++) {
-                    if (knownCharacters[i] == ' ')
-                        continue;
-                    else if (knownCharacters[i] != characters[i]) {
+                    if (knownCharacters[i] == ' ') {
+                        if (characters[i] >= 'A' && characters[i] <= 'Z' && used[characters[i] - 'A']) {
+                            good = false;
+                            break;
+                        }
+                    } else if (knownCharacters[i] != characters[i]) {
                         good = false;
                         break;
                     }

@@ -124,9 +124,11 @@ public class Solution {
     public void startSolve() {
         PossibleWord wordToGuess = null;
         
+        HashMap<Character, Character> dictionary = guesses.size() == 0 ? new HashMap<>() : guesses.getLast().dictionary;
+
         for (CipherWord word : unguessedWords) {
-            PossibleWord possibleWord = new PossibleWord(word, EnglishHelper.findAllMatches(word, guesses.size() == 0 ? new HashMap<>() : guesses.getLast().dictionary));
-            if (wordToGuess == null || possibleWord.matches.size() < wordToGuess.matches.size())
+            PossibleWord possibleWord = new PossibleWord(word, EnglishHelper.findAllMatches(word, dictionary), dictionary);
+            if (wordToGuess == null || possibleWord.score < wordToGuess.score)
                 wordToGuess = possibleWord;
         }
 
@@ -169,7 +171,7 @@ public class Solution {
             if (!guess.isSolvable()) {
                 //System.out.println("Current guess exceeded possible solutions. Trimming...");
 
-                if (guess.canSkip()) {
+                if (guess.possibleSolutions.isEmpty() && guess.canSkip()) {
                     guess.unsolveableWords.add(guess.guessedWord);
                     if (unguessedWords.contains(guess.guessedWord))
                         unguessedWords.remove(guess.guessedWord);
