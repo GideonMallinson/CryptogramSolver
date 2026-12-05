@@ -80,7 +80,7 @@ public class Guess {
             reverseGuessDictionary.put(characters[i], patternCharacters[i]);
         }
 
-        System.out.println(guessedWord.text + " changed the dictionary!");
+        //System.out.println(guessedWord.text + " changed the dictionary!");
         
         return true;
     }

@@ -100,13 +100,16 @@ public class Solution {
         for (Character c : patternMap.keySet()) {
             if (c == '\'')
                 continue;
-            
+
             if (guess.guessDictionary.containsKey(c)) {
                 unMappedPatternCharacters.remove(c);
                 unMappedTextCharacters.remove(patternMap.get(c));
                 availableLetters.remove(guess.guessDictionary.get(c));
             }
         }
+
+        if (availableLetters.size() == 0)
+            return;
 
         for (char c : unMappedPatternCharacters) {
             if (c == '\'')
@@ -127,7 +130,7 @@ public class Solution {
                 wordToGuess = possibleWord;
         }
 
-        System.out.println("Guessing on word '" + wordToGuess.word.text + "' | Possible solutions: " + wordToGuess.matches.size());
+        //System.out.println("Guessing on word '" + wordToGuess.word.text + "' | Possible solutions: " + wordToGuess.matches.size());
 
         guesses.add(new Guess(wordToGuess.word, wordToGuess.matches, guesses.size() == 0 ? null : guesses.getLast()));
     }
@@ -137,7 +140,7 @@ public class Solution {
         do {
             done = false;
             if (guesses.size() == 0) {
-                System.out.println("Failed! Cryptogram unsolveable.");
+                //System.out.println("Failed! Cryptogram unsolveable.");
                 solved = -1;
                 return;
             }
@@ -145,13 +148,13 @@ public class Solution {
             Guess guess = guesses.getLast();
 
             while (guess.skipped) {
-                System.out.println("Rejecting previous guess that skipped word");
+                //System.out.println("Rejecting previous guess that skipped word");
                 guess.unsolveableWords.remove(guess.guessedWord);
                 unguessedWords.add(guess.guessedWord);
                 guesses.remove(guess);
 
                 if (guesses.size() == 0) {
-                    System.out.println("Failed! Cryptogram unsolveable.");
+                    //System.out.println("Failed! Cryptogram unsolveable.");
                     solved = -1;
                     return;
                 }
@@ -159,12 +162,12 @@ public class Solution {
                 guess = guesses.getLast();
             }
 
-            System.out.println("\nNEW STEP: " + guesses.size() + " guesses in stack" + " | Try #" + guess.tries + " | Words left " + unguessedWords.size());
+            //System.out.println("\nNEW STEP: " + guesses.size() + " guesses in stack" + " | Try #" + guess.tries + " | Words left " + unguessedWords.size());
 
-            System.out.println("Current solution: " + guess.getSolvedText());
+            //System.out.println("Current solution: " + guess.getSolvedText());
 
             if (!guess.isSolvable()) {
-                System.out.println("Current guess exceeded possible solutions. Trimming...");
+                //System.out.println("Current guess exceeded possible solutions. Trimming...");
 
                 if (guess.canSkip()) {
                     guess.unsolveableWords.add(guess.guessedWord);
@@ -181,10 +184,10 @@ public class Solution {
             } else {
                 String guessedWord = guess.resolveNextWord();
 
-                System.out.println("Guessed word " + guessedWord + " for " + guess.guessedWord.text);
+                //System.out.println("Guessed word " + guessedWord + " for " + guess.guessedWord.text);
 
                 if (guess.broken) {
-                    System.out.println("Guess broken. Retrying");
+                    //System.out.println("Guess broken. Retrying");
                     continue;
                 } else {
                     unguessedWords.remove(guess.guessedWord);
@@ -193,7 +196,7 @@ public class Solution {
             }
 
             if (unguessedWords.size() == 0) {
-                System.out.println("Solved! " + guess.getSolvedText());
+                //System.out.println("Solved! " + guess.getSolvedText());
                 solved = 1;
                 return;
             }
