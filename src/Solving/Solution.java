@@ -14,6 +14,9 @@ import Words.Word;
 
 public class Solution {
 
+    public static final int MAX_UNSOLVED = 3;
+    public int allowedUnsolved;
+
     public String ciphertext;
     public String processedText;
     public ArrayList<CipherWord> words;
@@ -23,13 +26,13 @@ public class Solution {
     public List<CipherWord> unguessedWords;
     public List<Guess> guesses;
 
-    public boolean solved = false;
+    public int solved = 0;
 
     public Solution(String ciphertext) {
         this.ciphertext = ciphertext.toUpperCase();
 
         this.processedText = "";
-        for (char c : ciphertext.toCharArray()) {
+        for (char c : this.ciphertext.toCharArray()) {
             if (String.valueOf(c).matches("(?!['])\\p{P}"))
                 continue;
 
@@ -62,18 +65,26 @@ public class Solution {
 
     public String solve() {
 
-        unguessedWords = new ArrayList<>(words);
+        do {
+            unguessedWords = new ArrayList<>(words);
 
-        while (!solved) {
-            startSolve();
-            retryGuess();
-        }
+            solved = 0;
+
+            while (solved == 0) {
+                startSolve();
+                retryGuess();
+            }
+
+            allowedUnsolved++;
+
+        } while (allowedUnsolved <= MAX_UNSOLVED && solved == -1);
 
         return "";
     }
 
     public void startSolve() {
         PossibleWord wordToGuess = null;
+        
         for (CipherWord word : unguessedWords) {
             PossibleWord possibleWord = new PossibleWord(word, EnglishHelper.findAllMatches(word, guesses.size() == 0 ? new HashMap<>() : guesses.getLast().dictionary));
             if (wordToGuess == null || possibleWord.matches.size() < wordToGuess.matches.size())
@@ -90,12 +101,27 @@ public class Solution {
         do {
             done = false;
             if (guesses.size() == 0) {
-                System.out.println("Failed to guess");
-                solved = true;
+                System.out.println("Failed! Cryptogram unsolveable.");
+                solved = -1;
                 return;
             }
 
             Guess guess = guesses.getLast();
+
+            while (guess.skipped) {
+                System.out.println("Rejecting previous guess that skipped word");
+                guess.unsolveableWords.remove(guess.guessedWord);
+                unguessedWords.add(guess.guessedWord);
+                guesses.remove(guess);
+
+                if (guesses.size() == 0) {
+                    System.out.println("Failed! Cryptogram unsolveable.");
+                    solved = -1;
+                    return;
+                }
+
+                guess = guesses.getLast();
+            }
 
             System.out.println("\nNEW STEP: " + guesses.size() + " guesses in stack" + " | Try #" + guess.tries + " | Words left " + unguessedWords.size());
 
@@ -104,11 +130,18 @@ public class Solution {
             if (!guess.isSolvable()) {
                 System.out.println("Current guess exceeded possible solutions. Trimming...");
 
-                if (!unguessedWords.contains(guess.guessedWord))
-                    unguessedWords.add(guess.guessedWord);
-
-                guesses.remove(guess);
-                continue;
+                if (guess.canSkip()) {
+                    guess.unsolveableWords.add(guess.guessedWord);
+                    if (unguessedWords.contains(guess.guessedWord))
+                        unguessedWords.remove(guess.guessedWord);
+                    guess.doSkip();
+                    done = true;
+                } else {
+                    if (!unguessedWords.contains(guess.guessedWord))
+                        unguessedWords.add(guess.guessedWord);
+                    guesses.remove(guess);
+                    continue;
+                }
             } else {
                 String guessedWord = guess.resolveNextWord();
 
@@ -125,7 +158,7 @@ public class Solution {
 
             if (unguessedWords.size() == 0) {
                 System.out.println("Solved! " + guess.getSolvedText());
-                solved = true;
+                solved = 1;
                 return;
             }
         } while (!done);

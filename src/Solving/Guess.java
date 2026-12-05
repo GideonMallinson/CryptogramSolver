@@ -1,5 +1,6 @@
 package Solving;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -16,9 +17,13 @@ public class Guess {
 
     private Solution solution;
 
+    public List<CipherWord> unsolveableWords;
+
     public CipherWord guessedWord;
     public List<Word> possibleSolutions;
     public int tries;
+
+    public boolean skipped;
 
     public boolean broken;
 
@@ -27,11 +32,15 @@ public class Guess {
         this.guessedWord = guessedWord;
         this.possibleSolutions = possibleSolutions;
         this.tries = 0;
+        this.skipped = false;
 
-        if (previousGuess == null)
+        if (previousGuess == null) {
             this.dictionary = new HashMap<>();
-        else
+            this.unsolveableWords = new ArrayList<>();
+        } else {
             this.dictionary = new HashMap<>(previousGuess.guessDictionary);
+            this.unsolveableWords = new ArrayList<>(previousGuess.unsolveableWords);
+        }
 
         reverseDictionary = new HashMap<>();
 
@@ -80,6 +89,10 @@ public class Guess {
         return tries < possibleSolutions.size();
     }
 
+    public boolean canSkip() {
+        return unsolveableWords.size() < solution.allowedUnsolved;
+    }
+
     public String getSolvedText() {
         String text = "";
 
@@ -100,6 +113,12 @@ public class Guess {
         }
 
         return text;
+    }
+
+    public void doSkip() {
+        guessDictionary = dictionary;
+        reverseGuessDictionary = reverseDictionary;
+        skipped = true;
     }
 
 }
