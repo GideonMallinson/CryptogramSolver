@@ -124,7 +124,7 @@ public class Solution {
     public void startSolve() {
         PossibleWord wordToGuess = null;
         
-        HashMap<Character, Character> dictionary = guesses.size() == 0 ? new HashMap<>() : guesses.getLast().dictionary;
+        HashMap<Character, Character> dictionary = guesses.size() == 0 ? new HashMap<>() : guesses.getLast().guessDictionary;
 
         for (CipherWord word : unguessedWords) {
             PossibleWord possibleWord = new PossibleWord(word, EnglishHelper.findAllMatches(word, dictionary), dictionary);
@@ -134,7 +134,10 @@ public class Solution {
 
         //System.out.println("Guessing on word '" + wordToGuess.word.text + "' | Possible solutions: " + wordToGuess.matches.size());
 
-        guesses.add(new Guess(wordToGuess.word, wordToGuess.matches, guesses.size() == 0 ? null : guesses.getLast()));
+        if (wordToGuess == null)
+            return;
+        else
+            guesses.add(new Guess(wordToGuess.word, wordToGuess.matches, guesses.size() == 0 ? null : guesses.getLast()));
     }
 
     public void retryGuess() {
