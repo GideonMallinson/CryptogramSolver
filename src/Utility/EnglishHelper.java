@@ -64,6 +64,8 @@ public class EnglishHelper {
 
     public static List<Word> findAllMatches(CipherWord word, HashMap<Character, Character> key) {
 
+        List<Word> words;
+
         if (word.text.matches(".*\\d.*")) {
             words = new ArrayList<>();
             words.add(word);
@@ -87,7 +89,10 @@ public class EnglishHelper {
         
         char[] knownCharacters = knownCharactersStr.toCharArray();
 
-        List<Word> words = patternMap.get(word.pattern);
+        words = patternMap.get(word.pattern);
+
+        if (words == null)
+            return new ArrayList<>();
 
         for (Word wordEntry : words) {
             

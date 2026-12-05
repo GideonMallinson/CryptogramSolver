@@ -79,7 +79,43 @@ public class Solution {
 
         } while (allowedUnsolved <= MAX_UNSOLVED && solved == -1);
 
-        return "";
+        if (allowedUnsolved > MAX_UNSOLVED + 1 || solved == -1) {
+            return "FAILED";
+        }
+
+        if (allowedUnsolved > 0)
+            tidySolution(guesses.getLast());
+
+        return guesses.getLast().getSolvedText();
+    }
+
+    public void tidySolution(Guess guess) {
+        List<Character> unMappedPatternCharacters = new ArrayList<>(patternMap.keySet());
+        List<Character> unMappedTextCharacters = new ArrayList<>(textMap.keySet());
+
+        List<Character> availableLetters = new ArrayList<>();
+        for (int i = 0; i < 26; i++)
+            availableLetters.add((char)('A' + i));
+
+        for (Character c : patternMap.keySet()) {
+            if (c == '\'')
+                continue;
+            
+            if (guess.guessDictionary.containsKey(c)) {
+                unMappedPatternCharacters.remove(c);
+                unMappedTextCharacters.remove(patternMap.get(c));
+                availableLetters.remove(guess.guessDictionary.get(c));
+            }
+        }
+
+        for (char c : unMappedPatternCharacters) {
+            if (c == '\'')
+                continue;
+
+            guess.guessDictionary.put(c, availableLetters.getFirst());
+            availableLetters.removeFirst();
+        }
+
     }
 
     public void startSolve() {
