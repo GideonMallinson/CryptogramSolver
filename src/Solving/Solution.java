@@ -33,17 +33,19 @@ public class Solution {
 
         this.processedText = "";
         for (char c : this.ciphertext.toCharArray()) {
-            if (String.valueOf(c).matches("(?!['])\\p{P}"))
-                continue;
-
-            processedText += c;
+            if ((c >= 'A' && c <= 'Z') || c == '\'')
+                processedText += c;
+            else
+                processedText += ' ';
         }
 
         String pattern = PatternHelper.generatePattern(processedText);
 
         this.words = new ArrayList<CipherWord>();
 
-        for (String rawWord : processedText.split("[\\s]")) {
+        for (String rawWord : processedText.trim().split("[\\s]")) {
+            if (rawWord.isEmpty())
+                continue;
             CipherWord word = new CipherWord(rawWord, this);
             words.add(word);
         }
@@ -64,6 +66,9 @@ public class Solution {
     }
 
     public String solve() {
+
+        if (words.isEmpty())
+            return ciphertext;
 
         String status = "";
 
@@ -106,7 +111,19 @@ public class Solution {
 
         tidySolution(guesses.getLast());
 
-        return guesses.getLast().getSolvedText();
+        return buildSolution(guesses.getLast());
+    }
+
+    public String buildSolution(Guess guess) {
+        String solution = "";
+        for (char c : ciphertext.toCharArray()) {
+            if (c >= 'A' && c <= 'Z')
+                solution += guess.guessDictionary.get(textMap.get(c));
+            else
+                solution += c;
+        }
+
+        return solution;
     }
 
     public void tidySolution(Guess guess) {
@@ -194,7 +211,7 @@ public class Solution {
             if (!guess.isSolvable()) {
                 //System.out.println("Current guess exceeded possible solutions. Trimming...");
 
-                if (guess.possibleSolutions.isEmpty() && guess.canSkip()) {
+                if (guess.canSkip()) {
                     guess.unsolveableWords.add(guess.guessedWord);
                     if (unguessedWords.contains(guess.guessedWord))
                         unguessedWords.remove(guess.guessedWord);
