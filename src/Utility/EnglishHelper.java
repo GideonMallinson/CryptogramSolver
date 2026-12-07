@@ -33,6 +33,12 @@ public class EnglishHelper {
 
             for (int i = 0; i < topWords && i < rawWordsList.size(); i++)
                 rawWords.add(rawWordsList.get(i));
+
+            for (String w : new ArrayList<>(rawWords))
+                if (w.contains("'") || w.length() < 2)
+                    continue;
+                else
+                    rawWords.add(w + "'s");
         } catch (Exception e) {
             System.out.println("Could not load word file");
             return;
