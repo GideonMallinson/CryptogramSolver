@@ -18,16 +18,12 @@ public class App {
 
     public static void main(String[] args) {
 
-        //Solution puzzle = new Solution("ZH DUHQ'W FHUWDLQ ZKB WKH 1984 QHLJKERXUKRRG FHQWUH LVQ'W RXU IDYRXULWH FRORXU, WKRXJK LW'V TXLWH QLFH.");
-        //Solution puzzle = new Solution("HSV WRWM'G IVZORHV GSZG UVIMHVSVI ZMW YRYORLGVXZ DVIV DIRGGVM RM GSV XZGZOLTFV ULI GSV GSVZGIV YVULIV 5:00.");
-        //Solution puzzle = new Solution("GUR GENIRYYRE PBHYQA'G RKCYNVA JUL XENXRAJHEFG, IEBZR, NAQ MRYQNX JRER CNPXRQ VAFVQR UVF NYHZVAVHZ FHVGPNFR.");
-        //Solution puzzle = new Solution("ZJOTLAALYSPUN, KLZZLU, HUK CLYNUBNLU DVU'A ZAVW VBY OVUVBYHISL ALHT MYVT DPUUPUN AOPZ THAJO.");
-        //Solution puzzle = new Solution("BL SFJ ENXRS WGH BE MFXNRSVGR VH SXAJ PBKJ IGKJ SB VJ G UGXSXNWIJ NL G UJGX SXJJ. NS CGR RVJPPH GLW IGXQALZPJ");
-        //System.out.println(puzzle.solve());
+        RunApp(args);
+        RunTests();
 
-        //Test.initialize();
-        //Test.runTests();
+    }
 
+    private static void RunApp(String[] args) {
         System.out.print("\n");
 
         if (args.length != 1) {
@@ -44,7 +40,11 @@ public class App {
         }
 
         System.out.print("\n");
+    }
 
+    private static void RunTests() {
+        Test.initialize();
+        Test.runTests();
     }
 
 }
