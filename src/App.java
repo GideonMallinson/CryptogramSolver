@@ -18,26 +18,35 @@ public class App {
 
     public static void main(String[] args) {
 
+        //Solution puzzle = new Solution("JLP GHZPJ FMT KCHTV M UEZNQLPTSMHF TPMS JLP NWHBLHN VHSZTR LZN AIUBHF CT JLP OZDCKCTC.");
+        //System.out.println(puzzle.solve());
+
         RunApp(args);
-        RunTests();
+        //RunTests();
 
     }
 
     private static void RunApp(String[] args) {
-        System.out.print("\n");
+        System.out.println("Solving cryptogram. . .");
 
+
+        String ciphertext;
         if (args.length != 1) {
-            System.out.println("Missing ciphertext argument! See README.");
+            System.out.println("Enter cryptogram:");
+            ciphertext = new Scanner(System.in).next();
         } else {
-            Solution puzzle = new Solution(args[0]);
-            if (puzzle.solved == -1)
-                System.out.println("Failed! Could not solve cryptogram.");
-            else {
-                String solution = puzzle.solve();
-                System.out.println("Solved! Non-standard words: " + (puzzle.allowedUnsolved == 0 ? 0: puzzle.allowedUnsolved - 1));
-                System.out.println(solution);
-            }
+            ciphertext = args[0];
         }
+
+        Solution puzzle = new Solution(ciphertext);
+        String solution = puzzle.solve();
+        System.out.print("\n");
+        if (puzzle.solved == -1) {
+            System.out.println("Failed! Could not solve cryptogram. Best guess:");
+        } else {
+            System.out.println("Solved! Non-standard words: " + (puzzle.allowedUnsolved == 0 ? 0: puzzle.allowedUnsolved - 1));
+        }
+        System.out.println(solution);
 
         System.out.print("\n");
     }

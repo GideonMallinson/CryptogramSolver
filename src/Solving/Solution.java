@@ -26,6 +26,8 @@ public class Solution {
     public List<CipherWord> unguessedWords;
     public List<Guess> guesses;
 
+    public Guess bestGuess;
+
     public int solved = 0;
 
     public Solution(String ciphertext) {
@@ -74,6 +76,7 @@ public class Solution {
 
         EnglishHelper.initialize(30000);
 
+        bestGuess = null;
         guesses = new ArrayList<Guess>();
 
         unguessedWords = new ArrayList<>(words);
@@ -104,14 +107,20 @@ public class Solution {
 
             } while (allowedUnsolved <= MAX_UNSOLVED && solved == -1);
 
-            if (allowedUnsolved > MAX_UNSOLVED + 1 || solved == -1) {
-                return "FAILED";
-            }
+            if (allowedUnsolved > MAX_UNSOLVED)
+                solved = -1;
         }
 
-        tidySolution(guesses.getLast());
+        Guess finalGuess;
+        if (solved == -1) {
+            finalGuess = bestGuess;
+        } else {
+            finalGuess = guesses.getLast();
+        }
 
-        return buildSolution(guesses.getLast());
+        tidySolution(bestGuess);
+
+        return buildSolution(bestGuess);
     }
 
     public String buildSolution(Guess guess) {
@@ -232,6 +241,9 @@ public class Solution {
                     //System.out.println("Guess broken. Retrying");
                     continue;
                 } else {
+                    if (bestGuess == null || guess.guessDictionary.keySet().size() > bestGuess.guessDictionary.keySet().size()) {
+                        bestGuess = guess;
+                    }
                     unguessedWords.remove(guess.guessedWord);
                     done = true;
                 }
