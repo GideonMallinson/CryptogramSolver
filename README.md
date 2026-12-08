@@ -12,7 +12,8 @@ Need a cryptogram to try? I hear this one's good.
 # Instructions
 Here's how you run my project: 
 1. Download the code
-2. Run cryptogram-solver.jar IN THE PROJECT folder. (it needs access to the words.csv file)  
+2. Run cryptogram-solver.jar from the terminal IN THE PROJECT folder. (it needs access to the words.csv file)  
+`java -jar cryptogram-solver.jar`
 3. Input your ciphertext and press enter
 4. Wait
 5. Be amazed
