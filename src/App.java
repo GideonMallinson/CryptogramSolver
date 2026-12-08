@@ -33,7 +33,7 @@ public class App {
         String ciphertext;
         if (args.length != 1) {
             System.out.println("Enter cryptogram:");
-            ciphertext = new Scanner(System.in).next();
+            ciphertext = new Scanner(System.in).nextLine();
         } else {
             ciphertext = args[0];
         }
