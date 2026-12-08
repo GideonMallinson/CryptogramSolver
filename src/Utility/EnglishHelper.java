@@ -7,8 +7,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.crypto.Cipher;
-
 import Words.CipherWord;
 import Words.Word;
 
